@@ -5,8 +5,11 @@ import {
   Plus, X, Map, Shuffle, ChefHat, Menu, ChevronDown,
   ExternalLink, Pencil, Trash2, Check, LockKeyhole, LogOut
 } from 'lucide-react'
-import { supabase } from './lib/supabase'
+import { hasSupabase, supabase } from './lib/supabase'
 import { categories, oldDistricts, type Eatery } from './types'
+
+const isStaticPages = import.meta.env.BASE_URL !== '/'
+const heroImage = `${import.meta.env.BASE_URL}hero-spicy-noodles.png`
 
 const blank: Omit<Eatery, 'id'> = {
   name: '', category: 'Món Việt', description: '', best_sellers: [], price_min: 0, price_max: 0,
@@ -36,6 +39,17 @@ export default function App() {
 
   useEffect(() => {
     let cancelled = false
+    if (isStaticPages) {
+      if (hasSupabase && supabase) {
+        Promise.resolve(supabase.from('eateries').select('*').eq('active', true).order('created_at', { ascending: false }))
+          .then(({ data, error }) => {
+            if (error) throw error
+            if (!cancelled) setPlaces((data || []) as Eatery[])
+          })
+          .catch(error => console.error('FOODBOOK: lỗi tải địa điểm', error))
+      }
+      return () => { cancelled = true }
+    }
     fetch('/api/eateries')
       .then(async response => {
         if (!response.ok) throw new Error('Không tải được danh sách địa điểm.')
@@ -140,7 +154,7 @@ export default function App() {
         {['Khám phá', 'Bản đồ', 'Yêu thích'].map(item => <button key={item} className={activeTab === item ? 'nav-active' : ''} onClick={() => { setActiveTab(item); setMobileMenu(false); if (item === 'Bản đồ') document.getElementById('map-section')?.scrollIntoView({ behavior: 'smooth' }) }}>{item}</button>)}
       </nav>
       <div className="top-actions">
-        {admin ? <button className="admin-pill" onClick={() => { setEditingId(null); setForm(blank); setShowForm(true) }}><Plus size={16}/> Thêm địa điểm</button> :
+        {isStaticPages ? null : admin ? <button className="admin-pill" onClick={() => { setEditingId(null); setForm(blank); setShowForm(true) }}><Plus size={16}/> Thêm địa điểm</button> :
           <button className="admin-link" onClick={() => setShowAdmin(true)}><LockKeyhole size={15}/> Quản trị</button>}
         <button className="mobile-toggle" onClick={() => setMobileMenu(!mobileMenu)}><Menu/></button>
       </div>
@@ -159,7 +173,7 @@ export default function App() {
           <div className="hero-note"><span className="note-dot"/> Một cuốn sổ tay vị giác, được cập nhật liên tục.</div>
         </div>
         <div className="hero-visual">
-          <div className="hero-photo"><img src="/hero-spicy-noodles.png" alt="Tô mì cay hải sản với tôm và rau thơm"/></div>
+          <div className="hero-photo"><img src={heroImage} alt="Tô mì cay hải sản với tôm và rau thơm"/></div>
           <div className="photo-caption"><span>GOOD FOOD, GOOD MOOD</span><b>Tìm hương vị mới<br/>cho cuộc hẹn tiếp theo.</b></div>
           <div className="hero-stamp"><Sparkles size={17}/><span>CURATED<br/>WITH TASTE</span></div>
         </div>

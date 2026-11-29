@@ -1,4 +1,4 @@
-import { cleanEatery, getAdminSupabase, requireAdmin, type RequestLike, type ResponseLike } from '../_lib/admin'
+import { cleanEatery, getAdminSupabase, requireAdmin, type RequestLike, type ResponseLike } from '../_lib/admin.js'
 
 export default async function handler(req: RequestLike & { method?: string }, res: ResponseLike) {
   if (!requireAdmin(req, res)) return

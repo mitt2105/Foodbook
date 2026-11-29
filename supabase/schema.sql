@@ -5,7 +5,6 @@ create table if not exists public.eateries (
   id uuid primary key default gen_random_uuid(),
   name text not null,
   category text not null default 'Món Việt',
-  has_vegetarian_options boolean not null default false,
   description text not null default '',
   best_sellers text[] not null default '{}',
   price_min integer not null default 0 check (price_min >= 0),
@@ -23,28 +22,6 @@ create table if not exists public.eateries (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
-
--- Migration from the vegetarian-only V1 category list.
-alter table public.eateries
-  add column if not exists has_vegetarian_options boolean not null default false;
-alter table public.eateries
-  drop constraint if exists eateries_vegetarian_category_check;
-update public.eateries
-set has_vegetarian_options = true
-where category in ('Cơm chay', 'Món Việt chay', 'Lẩu chay', 'Món nước chay', 'Món Nhật chay', 'Món Hàn chay', 'Ăn vặt chay', 'Cà phê & bánh chay');
-update public.eateries
-set category = case category
-  when 'Cơm chay' then 'Cơm'
-  when 'Món Việt chay' then 'Món Việt'
-  when 'Lẩu chay' then 'Lẩu'
-  when 'Món nước chay' then 'Phở & bún'
-  when 'Món Nhật chay' then 'Món Nhật'
-  when 'Món Hàn chay' then 'Món Hàn'
-  when 'Ăn vặt chay' then 'Ăn vặt'
-  when 'Cà phê & bánh chay' then 'Cà phê & bánh'
-  else category
-end
-where category in ('Cơm chay', 'Món Việt chay', 'Lẩu chay', 'Món nước chay', 'Món Nhật chay', 'Món Hàn chay', 'Ăn vặt chay', 'Cà phê & bánh chay');
 
 create index if not exists eateries_old_district_idx on public.eateries(old_district);
 create index if not exists eateries_category_idx on public.eateries(category);

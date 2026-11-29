@@ -1,6 +1,6 @@
 # FOODBOOK
 
-FOODBOOK là sổ tay khám phá và quản lý địa điểm ăn uống. Giao diện responsive theo phong cách hồng pastel, hỗ trợ tìm kiếm, lọc khu vực/danh mục/món chay, yêu thích và chọn địa điểm ngẫu nhiên.
+FOODBOOK là sổ tay khám phá và quản lý địa điểm ăn uống. Giao diện responsive theo phong cách hồng pastel, hỗ trợ tìm kiếm, lọc khu vực/danh mục, yêu thích và chọn địa điểm ngẫu nhiên.
 
 ## Nền tảng
 

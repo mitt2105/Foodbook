@@ -1,9 +1,9 @@
+import { timingSafeEqual } from 'node:crypto'
 import { setAdminCookie, sameOrigin, parseBody, type RequestLike, type ResponseLike } from '../_lib/admin'
 
 const attempts = new Map<string, { count: number; resetAt: number }>()
 
 function compareSecret(a: string, b: string) {
-  const { timingSafeEqual } = require('node:crypto') as typeof import('node:crypto')
   const left = Buffer.from(a)
   const right = Buffer.from(b)
   return left.length === right.length && timingSafeEqual(left, right)
@@ -15,7 +15,7 @@ export default async function handler(req: RequestLike & { method?: string; sock
 
   const usernameExpected = process.env.FOODBOOK_ADMIN_USERNAME || 'admin'
   const passwordExpected = process.env.FOODBOOK_ADMIN_PASSWORD
-  if (!passwordExpected || passwordExpected.length < 12 || !process.env.FOODBOOK_SESSION_SECRET || process.env.FOODBOOK_SESSION_SECRET.length < 32) {
+  if (!passwordExpected || passwordExpected.length < 8 || !process.env.FOODBOOK_SESSION_SECRET || process.env.FOODBOOK_SESSION_SECRET.length < 32) {
     return res.status(503).json({ message: 'Chưa cấu hình đầy đủ thông tin đăng nhập quản trị trên máy chủ.' })
   }
 

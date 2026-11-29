@@ -62,3 +62,5 @@ GitHub Pages chỉ phục vụ frontend tĩnh và không chạy được API qu�
 - Cookie phiên quản trị có thuộc tính HttpOnly, SameSite=Strict và Secure khi chạy production.
 - Mọi thao tác thêm/sửa/xóa và cấp signed upload URL đều yêu cầu session quản trị hợp lệ.
 - Đổi mật khẩu bằng cách cập nhật FOODBOOK_ADMIN_PASSWORD trong Vercel rồi redeploy.
+
+Preview deployment trigger.

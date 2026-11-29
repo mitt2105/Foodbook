@@ -88,7 +88,7 @@ export default function App() {
 
   const saveEatery = async () => {
     if (!form.name.trim() || !form.address.trim() || !form.old_district) { alert('Vui lòng nhập tên địa điểm, địa chỉ và quận cũ.'); return }
-    if (imageFile && !supabase) { alert('Cần cấu hình Supabase để tải ảnh lên. Bạn vẫn có thể lưu URL ảnh trong chế độ demo.'); return }
+    if (imageFile && !supabase) { alert('Cần cấu hình Supabase URL và anon key để tải ảnh lên. Bạn vẫn có thể nhập URL ảnh có sẵn.'); return }
     if (imageFile && (!imageFile.type.startsWith('image/') || imageFile.size > 8 * 1024 * 1024)) { alert('Ảnh phải là tệp hình và dung lượng không quá 8 MB.'); return }
     setBusy(true)
     let coverImage = form.cover_image

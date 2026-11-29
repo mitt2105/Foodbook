@@ -159,7 +159,7 @@ export default function App() {
           <div className="hero-note"><span className="note-dot"/> Một cuốn sổ tay vị giác, được cập nhật liên tục.</div>
         </div>
         <div className="hero-visual">
-          <div className="hero-photo"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1400" alt="Bữa ăn ngon được bày biện đẹp mắt"/></div>
+          <div className="hero-photo"><img src="/hero-spicy-noodles.png" alt="Tô mì cay hải sản với tôm và rau thơm"/></div>
           <div className="photo-caption"><span>GOOD FOOD, GOOD MOOD</span><b>Tìm hương vị mới<br/>cho cuộc hẹn tiếp theo.</b></div>
           <div className="hero-stamp"><Sparkles size={17}/><span>CURATED<br/>WITH TASTE</span></div>
         </div>

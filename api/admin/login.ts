@@ -1,5 +1,5 @@
 import { timingSafeEqual } from 'node:crypto'
-import { setAdminCookie, sameOrigin, parseBody, type RequestLike, type ResponseLike } from '../_lib/admin'
+import { setAdminCookie, sameOrigin, parseBody, type RequestLike, type ResponseLike } from '../_lib/admin.js'
 
 const attempts = new Map<string, { count: number; resetAt: number }>()
 

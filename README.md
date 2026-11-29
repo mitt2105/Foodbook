@@ -29,7 +29,7 @@ Thêm Environment Variables trong Vercel (Production; Preview nếu cần):
 - VITE_SUPABASE_URL và VITE_SUPABASE_ANON_KEY được dùng trong trình duyệt. Anon/publishable key có thể công khai; RLS vẫn phải được bật.
 - SUPABASE_SERVICE_ROLE_KEY, FOODBOOK_ADMIN_PASSWORD và FOODBOOK_SESSION_SECRET chỉ được đặt trong Vercel server environment. Tuyệt đối không đặt tiền tố VITE_ cho các giá trị này, không commit vào GitHub và không gửi qua chat.
 - Tên tài khoản mặc định là admin nếu không đặt FOODBOOK_ADMIN_USERNAME.
-- Có thể đặt mật khẩu theo yêu cầu, nhưng admin@123 khá yếu. Nên sử dụng mật khẩu dài, riêng biệt (ít nhất 16 ký tự) trước khi website công khai.
+- Để dùng thông tin đăng nhập bạn đã chọn, đặt FOODBOOK_ADMIN_USERNAME=admin và FOODBOOK_ADMIN_PASSWORD=admin@123 trong Vercel (chỉ server-side). Tuy nhiên admin@123 khá yếu; trước khi website công khai, nên thay bằng mật khẩu dài, riêng biệt (ít nhất 16 ký tự).
 - FOODBOOK_SESSION_SECRET cần một chuỗi ngẫu nhiên dài tối thiểu 32 ký tự.
 
 Sau khi thêm biến môi trường, chọn Redeploy trong Vercel để áp dụng.

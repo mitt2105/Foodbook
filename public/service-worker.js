@@ -1,5 +1,5 @@
-const CACHE = 'foodbook-general-v3';
-const BASE = '/Vegetarian/';
+const CACHE = 'foodbook-pink-v4';
+const BASE = new URL('./', self.location.href).pathname;
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);

@@ -120,4 +120,4 @@ export function requireAdmin(req: RequestLike, res: ResponseLike) {
   return true
 }
 
-export type { RequestLike, ResponseLike
+export type { RequestLike, ResponseLike }

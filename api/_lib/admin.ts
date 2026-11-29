@@ -95,7 +95,7 @@ export function getAdminSupabase(): SupabaseClient {
 }
 
 const allowedFields = [
-  'name', 'category', 'has_vegetarian_options', 'description', 'best_sellers',
+  'name', 'category', 'description', 'best_sellers',
   'price_min', 'price_max', 'address', 'ward', 'old_district', 'city',
   'maps_url', 'cover_image', 'gallery', 'note', 'featured', 'active'
 ] as const

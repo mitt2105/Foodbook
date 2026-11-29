@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { getAdminSupabase, requireAdmin, parseBody, type RequestLike, type ResponseLike } from './_lib/admin'
+import { getAdminSupabase, requireAdmin, parseBody, type RequestLike, type ResponseLike } from './_lib/admin.js'
 
 const allowedTypes = new Set(['image/jpeg', 'image/png', 'image/webp'])
 

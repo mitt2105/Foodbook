@@ -1,65 +1,60 @@
 # FOODBOOK
 
-Ứng dụng web/PWA lưu trữ và khám phá địa điểm ăn uống tổng hợp. Có tìm kiếm theo tên quán/món/địa chỉ, lọc theo **quận cũ** và danh mục, cùng tùy chọn chỉ hiện nơi có món chay.
+FOODBOOK là sổ tay khám phá và quản lý địa điểm ăn uống. Giao diện responsive theo phong cách hồng pastel, hỗ trợ tìm kiếm, lọc khu vực/danh mục/món chay, yêu thích và chọn địa điểm ngẫu nhiên.
 
-## Chạy thử trên máy
+## Nền tảng
 
-Yêu cầu Node.js 20+ (khuyến nghị Node 22).
+- Frontend: React + Vite.
+- Website: Vercel (giao diện và API quản trị cùng origin).
+- Database và hình ảnh: Supabase.
+- Quản trị: API server-side trên Vercel, session cookie HttpOnly/Secure/SameSite.
+- Không sử dụng dữ liệu mẫu mặc định; danh sách bắt đầu trống và chỉ hiển thị dữ liệu trong Supabase.
 
-```bash
-npm install
-cp .env.example .env
-npm run dev
-```
+## Cấu hình Vercel
 
-Nếu chưa cấu hình Supabase, website chạy bằng dữ liệu demo. Dữ liệu thêm trong chế độ demo chỉ nằm trong bộ nhớ phiên hiện tại, không được lưu lâu dài.
+Kết nối repository mitt2105/Foodbook với Vercel và triển khai project ở thư mục gốc.
 
-## Kết nối Supabase
+Thêm Environment Variables trong Vercel (Production; Preview nếu cần):
 
-1. Tạo project tại https://supabase.com.
-2. Mở SQL Editor, chạy toàn bộ nội dung `supabase/schema.sql` khi tạo database mới. Nếu đã chạy schema V1, chỉ chạy nội dung `supabase/migrations/20261108_general_foodbook.sql` để nâng cấp database hiện có.
-3. Vào Authentication > Users, tạo tài khoản quản trị cho riêng bạn.
-4. Gán `app_metadata` cho tài khoản quản trị với nội dung `{"role":"admin"}` bằng công cụ quản trị đáng tin cậy của Supabase (không thực hiện từ trình duyệt/client).
-5. Sao chép Project URL và anon/publishable key vào `.env`: 
+    VITE_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
+    VITE_SUPABASE_ANON_KEY=YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY
 
-```env
-VITE_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
-VITE_SUPABASE_ANON_KEY=YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY
-```
+    SUPABASE_URL=https://YOUR_PROJECT.supabase.co
+    SUPABASE_SERVICE_ROLE_KEY=YOUR_SUPABASE_SERVICE_ROLE_KEY
 
-6. Chạy lại `npm run dev` và đăng nhập bằng tài khoản đã tạo.
+    FOODBOOK_ADMIN_USERNAME=admin
+    FOODBOOK_ADMIN_PASSWORD=YOUR_STRONG_ADMIN_PASSWORD
+    FOODBOOK_SESSION_SECRET=YOUR_RANDOM_SECRET_AT_LEAST_32_CHARACTERS
 
-**Lưu ý bảo mật:** Không bao giờ đưa `service_role` key vào frontend hoặc GitHub. Các policy trong schema kiểm tra `app_metadata.role = admin`; tài khoản đăng nhập thông thường không có quyền ghi dữ liệu.
+- VITE_SUPABASE_URL và VITE_SUPABASE_ANON_KEY được dùng trong trình duyệt. Anon/publishable key có thể công khai; RLS vẫn phải được bật.
+- SUPABASE_SERVICE_ROLE_KEY, FOODBOOK_ADMIN_PASSWORD và FOODBOOK_SESSION_SECRET chỉ được đặt trong Vercel server environment. Tuyệt đối không đặt tiền tố VITE_ cho các giá trị này, không commit vào GitHub và không gửi qua chat.
+- Tên tài khoản mặc định là admin nếu không đặt FOODBOOK_ADMIN_USERNAME.
+- Có thể đặt mật khẩu theo yêu cầu, nhưng admin@123 khá yếu. Nên sử dụng mật khẩu dài, riêng biệt (ít nhất 16 ký tự) trước khi website công khai.
+- FOODBOOK_SESSION_SECRET cần một chuỗi ngẫu nhiên dài tối thiểu 32 ký tự.
 
-## Đưa lên GitHub Pages
+Sau khi thêm biến môi trường, chọn Redeploy trong Vercel để áp dụng.
 
-1. Dùng repository `mitt2105/Vegetarian` (base path đã đặt sẵn là `/Vegetarian/`).
-2. Đưa toàn bộ mã nguồn trong thư mục này lên nhánh `main`.
-3. Trong repository, vào Settings > Pages > Build and deployment, chọn **GitHub Actions**.
-4. Vào Settings > Secrets and variables > Actions, thêm:
-   - `VITE_SUPABASE_URL`
-   - `VITE_SUPABASE_ANON_KEY`
-5. Push lên `main`. Workflow `.github/workflows/deploy.yml` sẽ build và deploy.
+## Supabase
 
-Base path đã cấu hình cho repository `Vegetarian`. Trong Settings > Pages, chọn **GitHub Actions** làm nguồn xuất bản.
+1. Tạo hoặc sử dụng project Supabase hiện có.
+2. Chạy supabase/schema.sql khi tạo database mới. Nếu database đã có schema, chỉ chạy migration tương ứng; không chạy lại thao tác tạo dữ liệu tùy tiện.
+3. Bật Row Level Security. API quản trị sử dụng service-role key phía server; key này không được đưa vào frontend.
+4. Bucket foodbook-images cần tồn tại và đặt public để ảnh địa điểm hiển thị. API cấp signed upload URL sau khi xác thực quản trị; trình duyệt không nhận service-role key.
 
-## PWA và ảnh
+## Chạy frontend
 
-Manifest và service worker cho phép cài FOODBOOK như ứng dụng web và mở lại shell trang đã tải khi mất mạng. Dữ liệu Supabase vẫn cần kết nối mạng. SQL schema tạo bucket Storage `foodbook-images`; ảnh công khai để hiển thị, chỉ admin có quyền tải lên. Nếu chưa cấu hình Supabase, có thể nhập URL ảnh.
+    npm install
+    npm run dev
 
-## Cấu trúc dữ liệu địa chỉ
+Các API trong thư mục api/ chạy trên Vercel. Để chạy frontend cùng API cục bộ, dùng Vercel CLI và cấu hình các biến môi trường trong file local không được commit.
 
-- `address`: địa chỉ cụ thể (số nhà, tên đường).
-- `ward`: phường hiện tại.
-- `old_district`: quận/huyện cũ dùng làm bộ lọc độc lập.
-- `city`: tỉnh/thành phố.
+## GitHub Pages
 
-Không tự động suy ra quận cũ từ phường mới; người quản trị chọn đúng nhãn quận cũ khi thêm quán.
+GitHub Pages chỉ phục vụ frontend tĩnh và không chạy được API quản trị trong thư mục api/. Bản mới cần được triển khai trên Vercel để đăng nhập và CRUD hoạt động. Vite vẫn giữ base path /Foodbook/ khi build trong GitHub Actions để không làm sai đường dẫn của bản Pages cũ.
 
-## Phạm vi bản khởi tạo
+## Bảo mật
 
-Danh mục ẩm thực dùng chung cho mọi loại địa điểm. Người quản trị có thể đánh dấu nơi đó có phục vụ món chay; bộ lọc “Chỉ hiện địa điểm có món chay” giúp tìm các nơi phù hợp. Dữ liệu mẫu tổng hợp chỉ để minh họa.
-
-Đã có: giao diện responsive, danh sách địa điểm ăn uống, tìm kiếm, lọc danh mục/quận cũ/món chay, hồ sơ chi tiết, yêu thích trong phiên, chọn địa điểm ngẫu nhiên, quản trị CRUD, đăng nhập Supabase, tải ảnh lên Supabase Storage và PWA cơ bản.
-
-Cần cấu hình tiếp: tạo project Supabase và tài khoản admin, bật GitHub Pages bằng Actions, thêm secrets Supabase trong GitHub, rồi xác minh deploy thực tế. Bản đồ hiện mở liên kết ngoài Google Maps.
+- Không lưu mật khẩu quản trị trong mã nguồn frontend.
+- Cookie phiên quản trị có thuộc tính HttpOnly, SameSite=Strict và Secure khi chạy production.
+- Mọi thao tác thêm/sửa/xóa và cấp signed upload URL đều yêu cầu session quản trị hợp lệ.
+- Đổi mật khẩu bằng cách cập nhật FOODBOOK_ADMIN_PASSWORD trong Vercel rồi redeploy.

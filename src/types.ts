@@ -2,7 +2,6 @@ export type Eatery = {
   id: string
   name: string
   category: string
-  has_vegetarian_options: boolean
   description: string
   best_sellers: string[]
   price_min: number

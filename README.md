@@ -41,6 +41,10 @@ Sau khi thêm biến môi trường, chọn Redeploy trong Vercel để áp dụ
 3. Bật Row Level Security. API quản trị sử dụng service-role key phía server; key này không được đưa vào frontend.
 4. Bucket foodbook-images cần tồn tại và đặt public để ảnh địa điểm hiển thị. API cấp signed upload URL sau khi xác thực quản trị; trình duyệt không nhận service-role key.
 
+## Cập nhật database hiện có
+
+Nếu project Supabase đã có dữ liệu từ phiên bản cũ, mở SQL Editor và chạy file `supabase/migrations/20261129_cleanup_food_categories.sql`. Migration này chuẩn hóa các danh mục cũ và xóa trường phân loại không còn sử dụng. Không chạy lại file này nếu đã áp dụng thành công.
+
 ## Chạy frontend
 
     npm install
